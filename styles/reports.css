@@ -73,3 +73,53 @@
 .report-summary-card h3 {
   margin-top: 0;
 }
+
+.report-summary-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #681d1d;
+}
+
+.report-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(104, 29, 29, 0.15);
+  font-size: 16px;
+  color: #333;
+}
+
+.report-list-item:last-child {
+  border-bottom: none;
+}
+
+.report-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.report-item-left i {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.report-item-amount {
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.report-item-stat {
+  font-weight: 600;
+  color: #5d342f;
+}
+
+.empty-report-message {
+  color: #8b4e4e;
+  font-size: 14px;
+  padding: 10px 0;
+}

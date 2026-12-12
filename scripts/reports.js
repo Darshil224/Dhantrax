@@ -1,5 +1,8 @@
 import { transactions } from "../data/transactionsData.js";
-import { getIncomeExpenseForMonth } from "../data/reportsData.js";
+import { categoryIcons } from "../data/categoryIcons.js";
+import { categoryColors } from "../data/categoryColors.js";
+import { formatCurrency } from "../utils/money.js";
+import { getIncomeExpenseForMonth, getTopExpenses } from "../data/reportsData.js";
 import { getMonthlyIncomeExpense } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
@@ -21,6 +24,7 @@ previousMonthButton.addEventListener('click', () => {
   renderSelectedMonth();
   renderReport();
   renderSpendingTrendsChart();
+  renderTopExpenses();
 });
 
 nextMonthButton.addEventListener('click', () => {
@@ -29,6 +33,7 @@ nextMonthButton.addEventListener('click', () => {
   renderSelectedMonth();
   renderReport();
   renderSpendingTrendsChart();
+  renderTopExpenses();
 });
 
 
@@ -254,3 +259,40 @@ function renderSpendingTrendsChart() {
 }
 
 renderSpendingTrendsChart();
+
+
+//code for top expenses table, (top 5):
+
+
+function renderTopExpenses() {
+  const topExpenses = getTopExpenses(selectedMonth);
+  const container = document.querySelector('.top-expenses-list');
+
+  if (topExpenses.length === 0) {
+    container.innerHTML = `<p class="empty-report-message">No expenses recorded for this month.</p>`;
+    return;
+  }
+
+  let html = '';
+  topExpenses.forEach((expense) => {
+    const icon = categoryIcons[expense.category] || 'fa-layer-group';
+    const iconColor = categoryColors[expense.category] || '#681d1d';
+
+    html += `
+      <div class="report-list-item">
+        <div class="report-item-left">
+          <i class="fa-solid ${icon}" style="color: ${iconColor};"></i>
+          <span>${expense.description}</span>
+        </div>
+        <div class="report-item-amount">
+          $${formatCurrency(expense.amountCents)}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+renderTopExpenses();
+// getTopExpenses(selectedMonth);

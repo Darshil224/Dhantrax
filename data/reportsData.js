@@ -25,3 +25,25 @@ export function getIncomeExpenseForMonth(selectedMonth) {
     expenseCents
   };
 }
+
+export function getTopExpenses(selectedMonth) {
+  const expenses = transactions.filter(transaction => {
+    return transaction.type === 'Expense' &&
+      dayjs(transaction.date).format('MMM YYYY') ===
+      dayjs(selectedMonth).format('MMM YYYY');
+  });
+
+
+  // Sorting from highest amountCents to lowest (b - a = descending)
+  const sortedExpenses = [...expenses].sort(
+    (a, b) => b.amountCents - a.amountCents
+  );
+
+
+  // console.log(sortedExpenses);
+  
+  // Return at most the top 5 items
+  return sortedExpenses.slice(0, 5);
+
+  
+}
