@@ -63,7 +63,7 @@
   margin-bottom: 20px;
 }
 
-.report-summary-card {
+/* .report-summary-card {
   background-color: #f6e5e5;
   border-radius: 10px;
   padding: 20px;
@@ -122,4 +122,95 @@
   color: #8b4e4e;
   font-size: 14px;
   padding: 10px 0;
+} */
+
+.report-summary-card {
+  background-color: #f3e3e3;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.report-summary-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: #681d1d;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(104, 29, 29, 0.15);
+}
+
+.top-expenses-list,
+.category-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #e8caca;
+  border-radius: 12px;
+  border: 1px solid rgba(104, 29, 29, 0.08);
+  font-size: 15px;
+  color: #2b2b2b;
+  min-height: 58px;
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.report-list-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(104, 29, 29, 0.14);
+  background-color: #f8d1d1;
+}
+
+.report-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.report-item-left i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.report-item-amount {
+  font-weight: 700;
+  font-size: 16px;
+  color: #dc2626;
+  background-color: rgba(220, 38, 38, 0.08);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.report-item-stat {
+  font-weight: 700;
+  font-size: 14px;
+  color: #681d1d;
+  background-color: #f3e3e3;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.empty-report-message {
+  color: #8b4e4e;
+  font-size: 14px;
+  padding: 12px 0;
+  text-align: center;
 }
