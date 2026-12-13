@@ -2,7 +2,7 @@ import { transactions } from "../data/transactionsData.js";
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 import { formatCurrency } from "../utils/money.js";
-import { getIncomeExpenseForMonth, getTopExpenses } from "../data/reportsData.js";
+import { getIncomeExpenseForMonth, getTopExpenses, getCategoryBreakdown } from "../data/reportsData.js";
 import { getMonthlyIncomeExpense } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
@@ -25,6 +25,7 @@ previousMonthButton.addEventListener('click', () => {
   renderReport();
   renderSpendingTrendsChart();
   renderTopExpenses();
+  renderCategoryBreakdown();
 });
 
 nextMonthButton.addEventListener('click', () => {
@@ -34,6 +35,7 @@ nextMonthButton.addEventListener('click', () => {
   renderReport();
   renderSpendingTrendsChart();
   renderTopExpenses();
+  renderCategoryBreakdown();
 });
 
 
@@ -296,3 +298,34 @@ function renderTopExpenses() {
 
 renderTopExpenses();
 // getTopExpenses(selectedMonth);
+
+
+//code for category breakdown (top 5)(top 5 category expenses with their % of total expenditure and the amount spent in total)
+
+function renderCategoryBreakdown() {
+  const breakdown = getCategoryBreakdown(selectedMonth);
+  const container = document.querySelector('.category-breakdown-list');
+
+  if (breakdown.length === 0) {
+    container.innerHTML = `<p class="empty-report-message">No category data for this month.</p>`;
+    return;
+  }
+
+  let html = '';
+  breakdown.forEach((item) => {
+    html += `
+      <div class="report-list-item">
+        <div class="report-item-left">
+          <span>${item.category}</span>
+        </div>
+        <div class="report-item-stat">
+          ${item.percentage.toFixed(1)}% ($${formatCurrency(item.amountCents)})
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+renderCategoryBreakdown();

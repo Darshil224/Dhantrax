@@ -41,9 +41,44 @@ export function getTopExpenses(selectedMonth) {
 
 
   // console.log(sortedExpenses);
-  
+
   // Return at most the top 5 items
   return sortedExpenses.slice(0, 5);
 
   
+}
+
+//getCategoryBreakdown function:-
+
+export function getCategoryBreakdown(selectedMonth) {
+
+  //expenses array contains all the expenses in that month:
+  const expenses = transactions.filter(transaction => {
+    return (
+      transaction.type === 'Expense' &&
+      dayjs(transaction.date).format('MMM YYYY') ===
+        dayjs(selectedMonth).format('MMM YYYY')
+    );
+  });
+
+  //making all the expense total categorywise:
+
+  let totalExpenseCents = 0;
+  const categoryTotals = {};
+
+  expenses.forEach(transaction => {
+    totalExpenseCents += transaction.amountCents;
+    categoryTotals[transaction.category] =
+      (categoryTotals[transaction.category] || 0) + transaction.amountCents;
+  });
+
+  // Convert object into a sorted array: [{ category, amountCents, percentage }, ...]:
+
+  return Object.entries(categoryTotals)
+    .map(([category, amountCents]) => ({
+      category,
+      amountCents,
+      percentage: totalExpenseCents > 0 ? (amountCents / totalExpenseCents) * 100 : 0
+    }))
+    .sort((a, b) => b.amountCents - a.amountCents);
 }
