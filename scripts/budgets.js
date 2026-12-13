@@ -190,7 +190,7 @@ document.querySelector('.js-save-budget-button').addEventListener('click',()=>{
 
   resetBudgetForm()
   addBudgetButton.innerHTML = '+ Add Budget';
-  addBudgetButton.classList.remove('close-Budget');
+  addBudgetButton.classList.remove('close-budget');
   budgetForm.classList.remove('show-form');
   
 
