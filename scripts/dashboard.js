@@ -8,9 +8,17 @@ import { categoryColors } from "../data/categoryColors.js";
 
 
 // Helper function: formats a percentage change into "↑ 12.5% from last month" or "↓ 8.0% from last month"
-function formatTrendText(percentChange) {
-  const arrow = percentChange >= 0 ? '&uarr;' : '&darr;';
-  return `${arrow} ${Math.abs(percentChange).toFixed(1)}% from last month`;
+// also formats trend text AND picks green/red class based on direction
+function formatTrendHTML(percentChange, invertColors = false) {
+  const isIncrease = percentChange >= 0;
+  const arrow = isIncrease ? '&uarr;' : '&darr;';
+
+  // Normally: increase = positive (green), decrease = negative (red).
+  // For Expenses (invertColors = true): increase = negative (red), decrease = positive (green).
+  const isGood = invertColors ? !isIncrease : isIncrease;
+  const trendClass = isGood ? 'trend-positive' : 'trend-negative';
+
+  return `<p class="card-change ${trendClass}">${arrow} ${Math.abs(percentChange).toFixed(1)}% from last month</p>`;
 }
 
 export function renderDashboardCardHTML(){
@@ -20,17 +28,17 @@ export function renderDashboardCardHTML(){
     <div class="summary-card">
             <p class="card-title">Total Balance</p>
             <p class="card-value">$${formatCurrency(stats.totalBalanceCents)}</p>
-            <p class="card-change">${formatTrendText(stats.balanceChangePercent)}</p>
+            ${formatTrendHTML(stats.balanceChangePercent)}
           </div>
           <div class="summary-card">
             <p class="card-title">Income (This Month)</p>
             <p class="card-value">$${formatCurrency(stats.monthlyIncomeCents)}</p>
-            <p class="card-change">${formatTrendText(stats.incomeChangePercent)}</p>
+            ${formatTrendHTML(stats.incomeChangePercent)}
           </div>
           <div class="summary-card">
             <p class="card-title">Expenses (This Month)</p>
             <p class="card-value">$${formatCurrency(stats.monthlyExpenseCents)}</p>
-            <p class="card-change">${formatTrendText(stats.expenseChangePercent)}</p>
+            ${formatTrendHTML(stats.expenseChangePercent, true)}
           </div>
           <div class="summary-card">
             <p class="card-title">Savings Rate</p>
