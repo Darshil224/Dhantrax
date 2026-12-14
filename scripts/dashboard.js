@@ -4,6 +4,7 @@ import { transactions } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
+import { setupExportButton } from '../utils/export.js';
 
 
 
@@ -55,6 +56,7 @@ export function renderDashboardCardHTML(){
 }
 
 renderDashboardCardHTML();
+setupExportButton();
 
 export function renderRecentTransactionsHTML(){
   let recentTransactionsHTML='';

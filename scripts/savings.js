@@ -1,6 +1,8 @@
 import { formatCurrency } from "../utils/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { savings, addToSavings, removeFromSavings, calculateSavingsCardData, loadGoalForEditing, updateGoal, addMoneyToGoal, getGoalStatusClass} from "../data/savingsData.js";
+import { setupExportButton } from '../utils/export.js';
+
 
 let editingIndex=null;
 let selectedSaving = null;
@@ -103,6 +105,7 @@ function renderSavingsHTML(){
     
 }
 renderSavingsHTML();
+setupExportButton();
 
 function resetSavingsForm() {
     document.querySelector('.js-savings-goal-description').value = '';

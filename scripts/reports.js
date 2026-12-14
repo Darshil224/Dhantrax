@@ -5,6 +5,8 @@ import { formatCurrency } from "../utils/money.js";
 import { getIncomeExpenseForMonth, getTopExpenses, getCategoryBreakdown } from "../data/reportsData.js";
 import { getMonthlyIncomeExpense } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import { setupExportButton } from '../utils/export.js';
+
 
 let selectedMonth = dayjs();
 const selectedMonthElement = document.querySelector('.selected-month');
@@ -113,6 +115,7 @@ function renderReport() {
 }
 
 renderReport();
+setupExportButton();
 
 //code for second chart (spending trends chart):-
 

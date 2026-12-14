@@ -2,6 +2,8 @@ import { addToBudgets, budgets, removeFromBudgets, calculateBudgetCardData, load
 import { formatCurrency } from "../utils/money.js";
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
+import { setupExportButton } from '../utils/export.js';
+
 
 let editingIndex = null;
 
@@ -114,6 +116,7 @@ function renderBudgetsHTML(){
 
 }
 renderBudgetsHTML();
+setupExportButton();
 
 
 function resetBudgetForm() {

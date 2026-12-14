@@ -241,4 +241,42 @@ export function getMonthlyIncomeExpense() {
   return monthlyTotals;
 }
 
+// ------------------------------------------------------------
+//csv export button code:-
 
+export function exportTransactionsToCSV() {
+  if (transactions.length === 0) {
+    alert('No transactions available to export.');
+    return;
+  }
+
+  // 1. CSV Header row
+  const headers = ['Date', 'Description', 'Category', 'Type', 'Amount ($)'];
+
+  // 2. Convert each transaction object into a safe CSV row
+  const rows = transactions.map((t) => {
+    const amount = (t.amountCents / 100).toFixed(2);
+    // Wrap text fields in quotes & escape internal quotes so commas don't break columns
+    const safeDescription = `"${String(t.description || '').replace(/"/g, '""')}"`;
+    const safeCategory = `"${String(t.category || '').replace(/"/g, '""')}"`;
+
+    return [t.date, safeDescription, safeCategory, t.type, amount].join(',');
+  });
+
+  // 3. Combine headers + rows into a single CSV string
+  const csvContent = [headers.join(','), ...rows].join('\n');
+
+  // 4. Create a Blob and trigger browser download
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  const todayStr = dayjs().format('YYYY-MM-DD');
+  link.href = url;
+  link.setAttribute('download', `dhantrax-transactions-${todayStr}.csv`);
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
