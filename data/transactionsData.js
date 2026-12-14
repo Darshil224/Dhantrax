@@ -52,12 +52,32 @@ export function removeFromTransactions(index){
     saveToStorage();
 }
 
+
+
+// Helper function for calculateStats() function: calculates percentage growth or drop between two numbers safely
+function calculatePercentageChange(current, previous) {
+  // Guard against dividing by zero if there were no transactions last month
+  if (previous === 0) {
+    return current > 0 ? 100 : 0;
+  }
+  return ((current - previous) / Math.abs(previous)) * 100;
+}
+
 export function calculateStats(){
    
     let monthlyIncomeCents=0;
     let monthlyExpenseCents=0;
     let totalBalanceCents=0;
+
+    // NEW: Variables to track last month's numbers
+    let prevMonthlyIncomeCents = 0;
+    let prevMonthlyExpenseCents = 0;
+    let prevTotalBalanceCents = 0;
+
     const today= dayjs();
+
+    // NEW: Getting last month safely (handles Jan -> Dec year rollover automatically)
+    const lastMonth = today.subtract(1, 'month');
     
     transactions.forEach((transaction)=>{
         const transactionDate = dayjs(transaction.date);
@@ -70,10 +90,33 @@ export function calculateStats(){
             }
         }
 
+        // NEW: Same exact check as above, but for LAST month
+        if (lastMonth.month() === transactionDate.month() && lastMonth.year() === transactionDate.year()) {
+            if (transaction.type === 'Income') {
+                prevMonthlyIncomeCents += transaction.amountCents;
+            } else if (transaction.type === 'Expense') {
+                prevMonthlyExpenseCents += transaction.amountCents;
+            }
+        }
+
+
+        //modified: added check for Balance before this month started
         if(transaction.type==='Income'){
             totalBalanceCents+=transaction.amountCents;
+
+            // .isBefore(today, 'month') ignores the day and compares only year + month.
+            // True for any transaction from previous months (e.g.,(let current month: Dec) Nov or earlier),
+            // giving us what the total balance was right before this month started.
+            if (transactionDate.isBefore(today, 'month')) {
+                prevTotalBalanceCents += transaction.amountCents;
+            }
         }else if(transaction.type==='Expense'){
             totalBalanceCents-=transaction.amountCents;
+
+            // Subtract older expenses from prevTotalBalanceCents too (skips current month)
+            if (transactionDate.isBefore(today, 'month')) {
+                prevTotalBalanceCents -= transaction.amountCents;
+            }
         }
     
     })
@@ -82,11 +125,20 @@ export function calculateStats(){
     if(monthlyIncomeCents>0){
         savingsRate=(monthlyBalanceCents /monthlyIncomeCents)*100;
     }
+
+    // NEW: Calculate month-over-month percentage changes
+    const balanceChangePercent = calculatePercentageChange(totalBalanceCents, prevTotalBalanceCents);
+    const incomeChangePercent = calculatePercentageChange(monthlyIncomeCents, prevMonthlyIncomeCents);
+    const expenseChangePercent = calculatePercentageChange(monthlyExpenseCents, prevMonthlyExpenseCents);
+    
     return {
         monthlyIncomeCents,
         monthlyExpenseCents,
         totalBalanceCents,
-        savingsRate
+        savingsRate,
+        balanceChangePercent,
+        incomeChangePercent,
+        expenseChangePercent
 
     };
 }

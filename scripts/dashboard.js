@@ -6,6 +6,13 @@ import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 
 
+
+// Helper function: formats a percentage change into "↑ 12.5% from last month" or "↓ 8.0% from last month"
+function formatTrendText(percentChange) {
+  const arrow = percentChange >= 0 ? '&uarr;' : '&darr;';
+  return `${arrow} ${Math.abs(percentChange).toFixed(1)}% from last month`;
+}
+
 export function renderDashboardCardHTML(){
     const stats = calculateStats();
     const dashboardCardHTML=`
@@ -13,17 +20,17 @@ export function renderDashboardCardHTML(){
     <div class="summary-card">
             <p class="card-title">Total Balance</p>
             <p class="card-value">$${formatCurrency(stats.totalBalanceCents)}</p>
-            <p class="card-change">&uarr; 0% from last month</p>
+            <p class="card-change">${formatTrendText(stats.balanceChangePercent)}</p>
           </div>
           <div class="summary-card">
             <p class="card-title">Income (This Month)</p>
             <p class="card-value">$${formatCurrency(stats.monthlyIncomeCents)}</p>
-            <p class="card-change">&uarr; 5% from last month</p>
+            <p class="card-change">${formatTrendText(stats.incomeChangePercent)}</p>
           </div>
           <div class="summary-card">
             <p class="card-title">Expenses (This Month)</p>
             <p class="card-value">$${formatCurrency(stats.monthlyExpenseCents)}</p>
-            <p class="card-change">&darr; 2% from last month</p>
+            <p class="card-change">${formatTrendText(stats.expenseChangePercent)}</p>
           </div>
           <div class="summary-card">
             <p class="card-title">Savings Rate</p>
