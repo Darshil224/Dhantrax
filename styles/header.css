@@ -156,3 +156,8 @@
   background-color: rgba(254, 242, 222, 0.24);
   transform: translateY(-1px);
 }
+/* -------------------------only doing this for version 1.0 hiding unused buttons, will make them work in later versions and then will make them visible */
+.right-section {
+  display: none;
+}
+/* ---------------------------- */
