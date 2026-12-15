@@ -6,27 +6,72 @@ export let budgets;
 
 loadBudgetsFromStorage();
 
-export function loadBudgetsFromStorage(){
-    budgets= JSON.parse(localStorage.getItem('budgets'));
-    if(!budgets){
-        budgets=[
-            {
-                id: crypto.randomUUID(),
-                category: 'Food',
-                budgetAmountCents: 25000
-            },
-            {
-                id: crypto.randomUUID(),
-                category: 'Transportation',
-                budgetAmountCents: 10000
-            },
-            {
-                id: crypto.randomUUID(),
-                category: 'Shopping',
-                budgetAmountCents: 12000
-            }
-        ];
+// export function loadBudgetsFromStorage(){
+//     budgets= JSON.parse(localStorage.getItem('budgets'));
+//     if(!budgets){
+//         budgets=[
+//             {
+//                 id: crypto.randomUUID(),
+//                 category: 'Food',
+//                 budgetAmountCents: 25000
+//             },
+//             {
+//                 id: crypto.randomUUID(),
+//                 category: 'Transportation',
+//                 budgetAmountCents: 10000
+//             },
+//             {
+//                 id: crypto.randomUUID(),
+//                 category: 'Shopping',
+//                 budgetAmountCents: 12000
+//             }
+//         ];
+//     }
+// }
+
+//new code:-
+export function loadBudgetsFromStorage() {
+  const saved = localStorage.getItem('budgets');
+
+  if (saved !== null) {
+    budgets = JSON.parse(saved);
+    return;
+  }
+
+  budgets = [
+    {
+      id: crypto.randomUUID(),
+      category: 'Food',
+      budgetAmountCents: 26000 // $222.50 / $260.00 -> 86% ("Near Limit")
+    },
+    {
+      id: crypto.randomUUID(),
+      category: 'Transportation',
+      budgetAmountCents: 16000 // $112.00 / $160.00 -> 70% (Normal)
+    },
+    {
+      id: crypto.randomUUID(),
+      category: 'Bills',
+      budgetAmountCents: 16200 // $162.00 / $162.00 -> 100% ("Budget Reached")
+    },
+    {
+      id: crypto.randomUUID(),
+      category: 'Shopping',
+      budgetAmountCents: 15000 // $185.00 / $150.00 -> 123% ("Over Budget")
+    },
+    {
+      id: crypto.randomUUID(),
+      category: 'Entertainment',
+      budgetAmountCents: 12000 // $68.00 / $120.00 -> 57% (Normal)
+    },
+    {
+      id: crypto.randomUUID(),
+      category: 'Housing',
+      budgetAmountCents: 145000 // $1,450.00 / $1,450.00 -> 100% ("Budget Reached")
     }
+  ];
+
+  saveBudgetsToStorage();
 }
 
 function saveBudgetsToStorage(){

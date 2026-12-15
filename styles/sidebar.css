@@ -123,3 +123,84 @@
 .export-link-container:hover .export-icon {
   filter: brightness(0) invert(95%);
 }
+
+.sidebar-utility-buttons {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.export-link-container {
+  margin: 0;
+  padding: 6px 11px;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(104, 29, 29, 0.25);
+  background-color: rgba(104, 29, 29, 0.04);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.export-icon {
+  width: 13px;
+  height: 13px;
+  filter: invert(14%) sepia(54%) saturate(3200%) hue-rotate(343deg)
+    brightness(88%) contrast(94%);
+  transition: filter 0.2s ease;
+}
+
+.export-link {
+  color: #681d1d;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.export-link-container:hover {
+  background-color: #681d1d;
+  border-color: #681d1d;
+}
+
+.export-link-container:hover .export-link {
+  color: #fef2de;
+}
+
+.export-link-container:hover .export-icon {
+  filter: brightness(0) invert(95%);
+}
+
+/* Clear Data utility button */
+.clear-data-btn {
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(185, 28, 28, 0.3);
+  background-color: rgba(185, 28, 28, 0.05);
+  color: #991b1b;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.clear-data-btn:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  color: #fef2de;
+}

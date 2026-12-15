@@ -5,33 +5,76 @@ export let savings;
 
 loadsavingsFromStorage();
 
-export function loadsavingsFromStorage(){
-    savings= JSON.parse(localStorage.getItem('savings'));
-    if(!savings){
-        savings=[
-            {
-                id: crypto.randomUUID(),
-                description: 'Salary1',
-                date: dayjs(),
-                targetAmountCents: 25000,
-                savedAmountCents: 1000
-            },
-            {
-                id: crypto.randomUUID(),
-                description: 'Salary1',
-                date: dayjs(),
-                targetAmountCents: 10000,
-                savedAmountCents: 100
-            },
-            {
-                id: crypto.randomUUID(),
-                description: 'Salary1',
-                date: 'default1',
-                targetAmountCents: 12000,
-                savedAmountCents: 1300
-            }
-        ];
+// export function loadsavingsFromStorage(){
+//     savings= JSON.parse(localStorage.getItem('savings'));
+//     if(!savings){
+//         savings=[
+//             {
+//                 id: crypto.randomUUID(),
+//                 description: 'Salary1',
+//                 date: dayjs(),
+//                 targetAmountCents: 25000,
+//                 savedAmountCents: 1000
+//             },
+//             {
+//                 id: crypto.randomUUID(),
+//                 description: 'Salary1',
+//                 date: dayjs(),
+//                 targetAmountCents: 10000,
+//                 savedAmountCents: 100
+//             },
+//             {
+//                 id: crypto.randomUUID(),
+//                 description: 'Salary1',
+//                 date: 'default1',
+//                 targetAmountCents: 12000,
+//                 savedAmountCents: 1300
+//             }
+//         ];
+//     }
+// }
+
+//new data:-
+export function loadsavingsFromStorage() {
+  const saved = localStorage.getItem('savings');
+
+  if (saved !== null) {
+    savings = JSON.parse(saved);
+    return;
+  }
+
+  savings = [
+    {
+      id: crypto.randomUUID(),
+      description: 'Emergency Fund (6 Months)',
+      date: dayjs().add(150, 'day').format('YYYY-MM-DD'),
+      targetAmountCents: 600000, // $6,000.00
+      savedAmountCents: 480000   // $4,800.00 (80.0% -> "Almost There")
+    },
+    {
+      id: crypto.randomUUID(),
+      description: 'MacBook Pro Upgrade',
+      date: dayjs().add(40, 'day').format('YYYY-MM-DD'),
+      targetAmountCents: 220000, // $2,200.00
+      savedAmountCents: 204600   // $2,046.00 (93.0% -> "Final Stretch")
+    },
+    {
+      id: crypto.randomUUID(),
+      description: 'Home Workstation Setup',
+      date: dayjs().add(15, 'day').format('YYYY-MM-DD'),
+      targetAmountCents: 120000, // $1,200.00
+      savedAmountCents: 120000   // $1,200.00 (100.0% -> "✓ Goal Achieved")
+    },
+    {
+      id: crypto.randomUUID(),
+      description: 'International Tech Conference',
+      date: dayjs().add(210, 'day').format('YYYY-MM-DD'),
+      targetAmountCents: 300000, // $3,000.00
+      savedAmountCents: 165000   // $1,650.00 (55.0% -> "Halfway There")
     }
+  ];
+
+  saveSavingsToStorage();
 }
 
 function saveSavingsToStorage(){
