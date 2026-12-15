@@ -103,16 +103,17 @@
 }
 
 .logo {
-  width: 28px;
-  height: 28px;
-  margin-right: 12px;
-  padding: 6px;
-  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  margin-right: 14px;
+  padding: 2px;
+  border-radius: 11px;
   background-color: rgba(254, 242, 222, 0.14);
-  /* Turns the black SVG wallet crisp cream (#fef2de) */
-  filter: brightness(0) invert(95%) sepia(14%) saturate(420%) hue-rotate(340deg);
+  backdrop-filter: blur(4px);
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
-
 .logo-text {
   color: #fef2de;
   font-size: 21px;
@@ -125,7 +126,8 @@
   font-size: 12px;
   color: rgba(254, 242, 222, 0.72);
   margin: 0;
-  padding-left: 52px;
+  padding-left: 64px;
+  margin-top: -4px;
   font-style: italic;
 }
 
