@@ -125,7 +125,7 @@
 }
 
 .sidebar-utility-buttons {
-  margin-top: 34px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -203,4 +203,47 @@
   background-color: #b91c1c;
   border-color: #b91c1c;
   color: #fef2de;
+}
+/* --------------------------------------------------------------------------- */
+
+/* Keep sidebar items stacked and push logout to the bottom */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.logout-container {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(100, 20, 20, 0.12);
+}
+
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6b1d24; /* Deep maroon matching header/active state */
+  background-color: #f6e7dc; /* Soft warm tint matching your cards */
+  border: 1px solid rgba(107, 29, 36, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: #6b1d24; /* Fills to solid maroon on hover */
+  color: #fff8f0;
+  border-color: #6b1d24;
+}
+
+.logout-button:active {
+  transform: scale(0.98);
 }
