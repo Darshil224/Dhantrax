@@ -1,10 +1,11 @@
-import { calculateStats, getSpendingByCategory, getMonthlyIncomeExpense } from "../data/transactionsData.js";
+import { calculateStats, getSpendingByCategory, getMonthlyIncomeExpense, loadFromStorage } from "../data/transactionsData.js";
 import { formatCurrency } from "../utils/money.js";
 import { transactions } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 import { setupExportButton } from '../utils/export.js';
+import { requireAuth } from '../utils/authGuard.js'; // check session before loading page data
 
 
 
@@ -55,7 +56,6 @@ export function renderDashboardCardHTML(){
 
 }
 
-renderDashboardCardHTML();
 setupExportButton();
 
 export function renderRecentTransactionsHTML(){
@@ -111,7 +111,6 @@ export function renderRecentTransactionsHTML(){
 
 
 }
-renderRecentTransactionsHTML();
 
 const seeMoreButton= document.querySelector('.see-more-button');
 seeMoreButton.addEventListener('click', ()=>{
@@ -191,8 +190,6 @@ function renderSpendingChart() {
     });
 
 }
-
-renderSpendingChart();
 
 
 //monthly income expense chart render:-
@@ -298,4 +295,17 @@ function renderIncomeExpenseChart(){
 });
 }
 
-renderIncomeExpenseChart();
+// load user session and fetch transactions from Supabase before rendering UI
+async function initDashboard() {
+  const user = await requireAuth();
+  if (!user) return; // redirecting to login.html
+
+  await loadFromStorage();
+
+  renderDashboardCardHTML();
+  renderRecentTransactionsHTML();
+  renderSpendingChart();
+  renderIncomeExpenseChart();
+}
+
+initDashboard();
