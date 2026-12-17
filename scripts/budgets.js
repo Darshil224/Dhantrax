@@ -1,8 +1,10 @@
-import { addToBudgets, budgets, removeFromBudgets, calculateBudgetCardData, loadBudgetForEditing, updateBudget } from "../data/budgetsData.js";
+import { addToBudgets, budgets, removeFromBudgets, calculateBudgetCardData, loadBudgetForEditing, updateBudget, loadBudgetsFromStorage } from "../data/budgetsData.js";
+import { loadFromStorage } from "../data/transactionsData.js"; // needed for category spending calculation
 import { formatCurrency } from "../utils/money.js";
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 import { setupExportButton } from '../utils/export.js';
+import { requireAuth } from '../utils/authGuard.js'; // check login before loading page
 
 
 let editingIndex = null;
@@ -89,14 +91,14 @@ function renderBudgetsHTML(){
      //adding eventlisteners to delete buttons every time we render 
      document.querySelectorAll('.js-delete-budget-button')
      .forEach((button)=>{
-        button.addEventListener('click',()=>{
+        button.addEventListener('click', async ()=>{ // async so we wait for Supabase delete
           if (confirm('Are you sure you want to delete this budget permanently?') === false) {
                 return;
               }
           const index=budgets.findIndex((budget)=>{
             return budget.id===button.dataset.id;
           });
-          removeFromBudgets(index);
+          await removeFromBudgets(index);
           renderBudgetsHTML();
         });
      });
@@ -115,7 +117,6 @@ function renderBudgetsHTML(){
              });
 
 }
-renderBudgetsHTML();
 setupExportButton();
 
 
@@ -149,7 +150,7 @@ addBudgetButton.addEventListener('click',()=>{
 })
 
 //when save budget is clicked
-document.querySelector('.js-save-budget-button').addEventListener('click',()=>{
+document.querySelector('.js-save-budget-button').addEventListener('click', async ()=>{ // async for Supabase insert/update
 
   const category=document.querySelector('.js-budget-category-input').value;
   const amountInput=document.querySelector('.js-budget-amount-input').value;
@@ -178,9 +179,9 @@ document.querySelector('.js-save-budget-button').addEventListener('click',()=>{
   };
 
   if(editingIndex===null){
-    addToBudgets(budgObj);
+    await addToBudgets(budgObj);
   }else{
-          updateBudget(editingIndex, budgObj);
+          await updateBudget(editingIndex, budgObj);
   
           editingIndex=null;
   
@@ -221,3 +222,14 @@ budgetGuideOverlay.addEventListener('click', (event) => {
     budgetGuideOverlay.classList.remove('show');
   }
 });
+
+// verify session and fetch transactions + budgets before rendering cards
+async function initBudgets() {
+  const user = await requireAuth();
+  if (!user) return; // redirecting to login.html
+
+  await Promise.all([loadFromStorage(), loadBudgetsFromStorage()]);
+  renderBudgetsHTML();
+}
+
+initBudgets();
