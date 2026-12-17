@@ -1,148 +1,155 @@
-import { formatCurrency } from "../utils/money.js";
+import { supabase } from '../utils/supabaseClient.js';
+import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { calculateCategorySpending } from "../utils/transactionCalculations.js";
+import { calculateCategorySpending } from '../utils/transactionCalculations.js';
 
-export let budgets;
+export let budgets = [];
 
-loadBudgetsFromStorage();
+// Convert a Supabase database row (snake_case) -> frontend object (camelCase)
+function mapRowToBudget(row) {
+  return {
+    id: row.id,
+    category: row.category,
+    budgetAmountCents: Number(row.budget_amount_cents ?? 0)
+  };
+}
 
-// export function loadBudgetsFromStorage(){
-//     budgets= JSON.parse(localStorage.getItem('budgets'));
-//     if(!budgets){
-//         budgets=[
-//             {
-//                 id: crypto.randomUUID(),
-//                 category: 'Food',
-//                 budgetAmountCents: 25000
-//             },
-//             {
-//                 id: crypto.randomUUID(),
-//                 category: 'Transportation',
-//                 budgetAmountCents: 10000
-//             },
-//             {
-//                 id: crypto.randomUUID(),
-//                 category: 'Shopping',
-//                 budgetAmountCents: 12000
-//             }
-//         ];
-//     }
-// }
+// Get current logged-in user ID from Supabase session
+async function getCurrentUserId() {
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.user?.id ?? null;
+}
 
-//new code:-
-export function loadBudgetsFromStorage() {
-  const saved = localStorage.getItem('budgets');
-
-  if (saved !== null) {
-    budgets = JSON.parse(saved);
-    return;
+// 1. LOAD budgets from Supabase
+export async function loadBudgetsFromStorage() {
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    budgets = [];
+    return budgets;
   }
 
-  budgets = [
-    {
-      id: crypto.randomUUID(),
-      category: 'Food',
-      budgetAmountCents: 26000 // $222.50 / $260.00 -> 86% ("Near Limit")
-    },
-    {
-      id: crypto.randomUUID(),
-      category: 'Transportation',
-      budgetAmountCents: 16000 // $112.00 / $160.00 -> 70% (Normal)
-    },
-    {
-      id: crypto.randomUUID(),
-      category: 'Bills',
-      budgetAmountCents: 16200 // $162.00 / $162.00 -> 100% ("Budget Reached")
-    },
-    {
-      id: crypto.randomUUID(),
-      category: 'Shopping',
-      budgetAmountCents: 15000 // $185.00 / $150.00 -> 123% ("Over Budget")
-    },
-    {
-      id: crypto.randomUUID(),
-      category: 'Entertainment',
-      budgetAmountCents: 12000 // $68.00 / $120.00 -> 57% (Normal)
-    },
-    {
-      id: crypto.randomUUID(),
-      category: 'Housing',
-      budgetAmountCents: 145000 // $1,450.00 / $1,450.00 -> 100% ("Budget Reached")
-    }
-  ];
+  const { data, error } = await supabase
+    .from('budgets')
+    .select('*')
+    .eq('user_id', userId);
 
-  saveBudgetsToStorage();
+  if (error) {
+    console.error('Error loading budgets:', error.message);
+    return budgets;
+  }
+
+  budgets = (data || []).map(mapRowToBudget);
+  return budgets;
 }
 
-function saveBudgetsToStorage(){
-    localStorage.setItem('budgets', JSON.stringify(budgets));
+// 2. ADD a budget to Supabase
+export async function addToBudgets(budgObj) {
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    alert('Please log in to add budgets.');
+    return null;
+  }
+
+  const { data, error } = await supabase
+    .from('budgets')
+    .insert({
+      user_id: userId,
+      category: budgObj.category,
+      budget_amount_cents: Number(budgObj.budgetAmountCents)
+    })
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error adding budget:', error.message);
+    alert(`Failed to save budget: ${error.message}`);
+    return null;
+  }
+
+  const newBudget = mapRowToBudget(data);
+  budgets.push(newBudget);
+  return newBudget;
 }
 
-export function addToBudgets(budgObj){
-     budgets.push({
-        id: crypto.randomUUID(),
-        
-        category: budgObj.category,
-        
-        budgetAmountCents: Number(budgObj.budgetAmountCents)
-     });
-    saveBudgetsToStorage();
-     
+// 3. DELETE a budget from Supabase
+export async function removeFromBudgets(index) {
+  const target = budgets[index];
+  if (!target) return false;
+
+  const { error } = await supabase
+    .from('budgets')
+    .delete()
+    .eq('id', target.id);
+
+  if (error) {
+    console.error('Error deleting budget:', error.message);
+    alert(`Failed to delete budget: ${error.message}`);
+    return false;
+  }
+
+  budgets.splice(index, 1);
+  return true;
 }
 
-export function removeFromBudgets(index){
-    budgets.splice(index, 1);
-    saveBudgetsToStorage();
+// 4. UPDATE a budget in Supabase
+export async function updateBudget(index, budgObj) {
+  const target = budgets[index];
+  if (!target) return null;
+
+  const { data, error } = await supabase
+    .from('budgets')
+    .update({
+      category: budgObj.category,
+      budget_amount_cents: Number(budgObj.budgetAmountCents)
+    })
+    .eq('id', target.id)
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error updating budget:', error.message);
+    alert(`Failed to update budget: ${error.message}`);
+    return null;
+  }
+
+  const updated = mapRowToBudget(data);
+  budgets[index] = updated;
+  return updated;
 }
 
-export function calculateBudgetCardData(budget){
-    const today=dayjs();
-    const month=today.month();
-    const year=today.year();
-    const categorySpendingCents = calculateCategorySpending(month, year);
-    const budgetAmountCents=budget.budgetAmountCents;
-    const amountSpentCents=categorySpendingCents[budget.category];
-    const remainingCents=budgetAmountCents-amountSpentCents;
-    const percentageSpent=(amountSpentCents/budgetAmountCents)*100;
+export function calculateBudgetCardData(budget) {
+  const today = dayjs();
+  const month = today.month();
+  const year = today.year();
+  const categorySpendingCents = calculateCategorySpending(month, year);
+  const budgetAmountCents = budget.budgetAmountCents;
+  const amountSpentCents = categorySpendingCents[budget.category] ?? 0;
+  const remainingCents = budgetAmountCents - amountSpentCents;
+  const percentageSpent = budgetAmountCents > 0 ? (amountSpentCents / budgetAmountCents) * 100 : 0;
 
-    return{
-        budgetAmountCents,
-        amountSpentCents,
-        remainingCents,
-        percentageSpent
-    }
+  return {
+    budgetAmountCents,
+    amountSpentCents,
+    remainingCents,
+    percentageSpent
+  };
 }
 
-export function loadBudgetForEditing(index){
-   
+export function loadBudgetForEditing(index) {
+  const addBudgetButton = document.querySelector('.js-add-budget-button');
+  const budgetForm = document.querySelector('.js-budget-form');
 
+  if (!budgetForm.classList.contains('show-form')) {
+    budgetForm.classList.add('show-form');
+  }
+  addBudgetButton.innerHTML = '- Close Budget';
+  addBudgetButton.classList.add('close-budget');
 
-    const addBudgetButton = document.querySelector('.js-add-budget-button');
-    const budgetForm = document.querySelector('.js-budget-form');
+  const bObj = budgets[index];
 
-    if (!budgetForm.classList.contains('show-form')) {
-        budgetForm.classList.add('show-form');
-    }
-    addBudgetButton.innerHTML = '- Close Budget';
-    addBudgetButton.classList.add('close-budget');
+  document.querySelector('.js-budget-category-input').value = bObj.category;
+  document.querySelector('.js-budget-amount-input').value = formatCurrency(bObj.budgetAmountCents);
 
-    const bObj=budgets[index];
-    
-
-
-    document.querySelector('.js-budget-category-input').value = bObj.category;
-    document.querySelector('.js-budget-amount-input').value = formatCurrency(bObj.budgetAmountCents);
-
-    const saveButton= document.querySelector('.js-save-budget-button');
-    saveButton.innerHTML='Update Budget';
-
-}
-
-export function updateBudget(index, budgObj){
-    budgets[index]={
-        id: budgets[index].id,
-        category: budgObj.category,
-        budgetAmountCents: budgObj.budgetAmountCents
-    };
-    saveBudgetsToStorage();
+  const saveButton = document.querySelector('.js-save-budget-button');
+  saveButton.innerHTML = 'Update Budget';
 }
