@@ -327,6 +327,7 @@ body {
   }
 }
 
+/* animation:- -------------------------------------------------------------------- */
 body {
   position: relative;
   min-height: 100vh;
@@ -372,4 +373,69 @@ body::before {
   to {
     background-position: 40px 40px;
   }
+}
+
+/* -----------------------------------------------------------animation ends */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.65rem; /* tightened */
+  color: #8c5252;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: rgba(104, 29, 29, 0.16);
+}
+
+.demo-btn {
+  width: 100%;
+  padding: 0.7rem 1rem; /* slightly slimmer */
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #c9923e 0%, #a87122 100%);
+  color: #fffaf2;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(168, 113, 34, 0.32);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.demo-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(168, 113, 34, 0.42);
+  transform: translateY(-1px);
+}
+
+.demo-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(168, 113, 34, 0.25);
+}
+
+.demo-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Trim bottom note spacing a bit so everything breathes neatly */
+.auth-security-note {
+  margin-top: 0.85rem;
+}
+
+/* added to hide the demo btn in sign up section:- */
+.hidden {
+  display: none !important;
 }

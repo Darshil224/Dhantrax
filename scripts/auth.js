@@ -9,6 +9,7 @@ const passwordInput = document.getElementById('password');
 const togglePasswordBtn = document.getElementById('toggle-password');
 const submitBtn = document.getElementById('submit-btn');
 const messageEl = document.getElementById('auth-message');
+const demoSection = document.getElementById('demo-section');
 
 let mode = 'login'; // 'login' | 'signup'
 
@@ -41,6 +42,7 @@ tabs.forEach((tab) => {
 
     const isSignup = mode === 'signup';
     nameField.classList.toggle('hidden', !isSignup);
+    if (demoSection) demoSection.classList.toggle('hidden', isSignup);
     fullNameInput.required = isSignup;
     passwordInput.autocomplete = isSignup ? 'new-password' : 'current-password';
     submitBtn.textContent = isSignup ? 'Create Account' : 'Log In';
