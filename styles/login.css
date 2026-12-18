@@ -41,26 +41,6 @@ body {
   gap: 0.9rem;
 }
 
-/* .brand-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  object-fit: cover;
-  background-color: #fef2de;
-  padding: 4px;
-  box-sizing: border-box;
-} */
-
-/* .brand-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  object-fit: cover;
-  background-color: #fef2de;
-  padding: 0; /* removes inner gap so logo fills the box 
-  box-sizing: border-box;
-} */
-
 .brand-logo-box {
   width: 58px;
   height: 58px;
@@ -344,5 +324,52 @@ body {
   .brand-panel,
   .form-panel {
     padding: 1.75rem 1.5rem;
+  }
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(125deg, #f6e7dc, #e8c7b3, #faf0e6, #dfb5a0);
+  background-size: 300% 300%;
+  animation: warmShift 12s ease-in-out infinite alternate;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(104, 29, 29, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 29, 29, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveGrid 18s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Makes sure the main login card wrapper sits above the grid */
+.auth-layout {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes warmShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes moveGrid {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 40px;
   }
 }
