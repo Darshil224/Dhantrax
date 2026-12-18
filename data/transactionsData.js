@@ -266,16 +266,77 @@ export function getMonthlyIncomeExpense() {
 
   return monthlyTotals;
 }
+//v1.0 code:-
 
-export function exportTransactionsToCSV() {
-  if (transactions.length === 0) {
+// export function exportTransactionsToCSV() {
+//   if (transactions.length === 0) {
+//     alert('No transactions available to export.');
+//     return;
+//   }
+
+//   const headers = ['Date', 'Description', 'Category', 'Type', 'Amount ($)'];
+
+//   const rows = transactions.map((t) => {
+//     const amount = (t.amountCents / 100).toFixed(2);
+//     const safeDescription = `"${String(t.description || '').replace(/"/g, '""')}"`;
+//     const safeCategory = `"${String(t.category || '').replace(/"/g, '""')}"`;
+
+//     return [t.date, safeDescription, safeCategory, t.type, amount].join(',');
+//   });
+
+//   const csvContent = [headers.join(','), ...rows].join('\n');
+
+//   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+//   const url = URL.createObjectURL(blob);
+
+//   const link = document.createElement('a');
+//   const todayStr = dayjs().format('YYYY-MM-DD');
+//   link.href = url;
+//   link.setAttribute('download', `dhantrax-transactions-${todayStr}.csv`);
+
+//   document.body.appendChild(link);
+//   link.click();
+//   document.body.removeChild(link);
+//   URL.revokeObjectURL(url);
+// }
+
+//new v2.0 code:-
+export async function exportTransactionsToCSV() {
+  let rowsToExport = transactions;
+
+  // Fetch directly from Supabase if the current page hasn't loaded transactions yet
+  if (!rowsToExport || rowsToExport.length === 0) {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from('transactions')
+      .select('date, description, category, type, amount_cents')
+      .eq('user_id', user.id)
+      .order('date', { ascending: false });
+
+    if (error) {
+      alert('Error exporting transactions: ' + error.message);
+      return;
+    }
+
+    rowsToExport = (data || []).map((t) => ({
+      date: t.date,
+      description: t.description,
+      category: t.category,
+      type: t.type,
+      amountCents: t.amount_cents
+    }));
+  }
+
+  if (rowsToExport.length === 0) {
     alert('No transactions available to export.');
     return;
   }
 
   const headers = ['Date', 'Description', 'Category', 'Type', 'Amount ($)'];
 
-  const rows = transactions.map((t) => {
+  const rows = rowsToExport.map((t) => {
     const amount = (t.amountCents / 100).toFixed(2);
     const safeDescription = `"${String(t.description || '').replace(/"/g, '""')}"`;
     const safeCategory = `"${String(t.category || '').replace(/"/g, '""')}"`;
