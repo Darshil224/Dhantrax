@@ -20,21 +20,21 @@ export function setupExportButton() {
       exportTransactionsToCSV();
     });
   }
+//v1.0 code:-
+//   const clearBtn = document.getElementById('clear-data-btn');
+//   if (clearBtn) {
+//     clearBtn.addEventListener('click', () => {
+//       const confirmed = confirm(
+//         'Clear all transactions, budgets, and savings goals to start fresh? This cannot be undone.'
+//       );
+//       if (!confirmed) {
+//         return;
+//       }
 
-  const clearBtn = document.getElementById('clear-data-btn');
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      const confirmed = confirm(
-        'Clear all transactions, budgets, and savings goals to start fresh? This cannot be undone.'
-      );
-      if (!confirmed) {
-        return;
-      }
-
-      localStorage.setItem('transactions', JSON.stringify([]));
-      localStorage.setItem('budgets', JSON.stringify([]));
-      localStorage.setItem('savings', JSON.stringify([]));
-      window.location.reload();
-    });
-  }
+//       localStorage.setItem('transactions', JSON.stringify([]));
+//       localStorage.setItem('budgets', JSON.stringify([]));
+//       localStorage.setItem('savings', JSON.stringify([]));
+//       window.location.reload();
+//     });
+//   }
 }
