@@ -1,0 +1,348 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* pins top edge so card won't jump upward on tab switch */
+  padding: 60px 16px 40px;
+  min-height: 100vh;
+  margin: 0;
+  box-sizing: border-box;
+  background-color: #f6e7dc;
+  font-family: "Roboto", Arial, sans-serif;
+  color: #681d1d;
+}
+
+.auth-layout {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  min-height: 610px; /* keeps card height fixed on both Login and Sign Up */
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #fef2de;
+  border: 1px solid rgba(104, 29, 29, 0.14);
+  box-shadow: 0 12px 36px rgba(104, 29, 29, 0.14);
+}
+
+/* Left maroon brand side */
+.brand-panel {
+  flex: 1.08;
+  background: linear-gradient(155deg, #681d1d 0%, #4a1212 100%);
+  color: #fef2de;
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* .brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: #fef2de;
+  padding: 4px;
+  box-sizing: border-box;
+} */
+
+/* .brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: #fef2de;
+  padding: 0; /* removes inner gap so logo fills the box 
+  box-sizing: border-box;
+} */
+
+.brand-logo-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  /* background-color: #fef2de; */
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3); /* adjust between 1.15 and 1.45 to taste */
+}
+
+.brand-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-tagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: rgba(254, 242, 222, 0.82);
+}
+
+.brand-summary {
+  margin: 1.75rem 0 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(254, 242, 222, 0.92);
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.feature-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #e8b89a;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.feature-list strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #fef2de;
+}
+
+.feature-list p {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  color: rgba(254, 242, 222, 0.78);
+  line-height: 1.4;
+}
+
+.brand-footer {
+  margin: 2rem 0 0;
+  font-size: 0.8rem;
+  color: rgba(254, 242, 222, 0.65);
+}
+
+/* Right cream form side */
+.form-panel {
+  flex: 1;
+  background-color: #fef2de;
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* keeps form anchored at top when switching tabs */
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.auth-card h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #681d1d;
+  text-align: center;
+}
+
+.auth-subtitle {
+  margin: 0.35rem 0 1.4rem;
+  font-size: 0.88rem;
+  color: #8c5252;
+  text-align: center;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+  padding: 4px;
+  background-color: rgba(104, 29, 29, 0.08);
+  border-radius: 10px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #681d1d;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.auth-tab:hover:not(.active) {
+  background-color: #e8caca;
+}
+
+.auth-tab.active {
+  background-color: #681d1d;
+  color: #fef2de;
+  box-shadow: 0 2px 6px rgba(104, 29, 29, 0.2);
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.auth-field.hidden {
+  display: none;
+}
+
+.auth-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #681d1d;
+}
+
+.auth-field input {
+  padding: 0.68rem 0.85rem;
+  border: 1px solid rgba(104, 29, 29, 0.25);
+  border-radius: 8px;
+  background-color: #fffaf2;
+  color: #3d1111;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.auth-field input:focus {
+  border-color: #af5656;
+  box-shadow: 0 0 0 3px rgba(175, 86, 86, 0.18);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 3.8rem;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #af5656;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-password:hover {
+  color: #681d1d;
+}
+
+#submit-btn {
+  width: 100%;
+  padding: 0.78rem;
+  margin-top: 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #681d1d;
+  color: #fef2de;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(104, 29, 29, 0.2);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+#submit-btn:hover:not(:disabled) {
+  background-color: #af5656;
+}
+
+#submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+#submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+#auth-message {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.auth-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  color: #8c5252;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.brand-footer-link,
+.brand-footer-link:visited {
+  color: #fef2de;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(254, 242, 222, 0.45);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.brand-footer-link:hover {
+  color: #e8b89a;
+  border-bottom-color: #e8b89a;
+}
+
+/* Stack panels on smaller screens */
+@media (max-width: 780px) {
+  .auth-layout {
+    flex-direction: column;
+    max-width: 440px;
+    min-height: auto;
+  }
+
+  .brand-panel,
+  .form-panel {
+    padding: 1.75rem 1.5rem;
+  }
+}
