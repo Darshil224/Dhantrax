@@ -9,8 +9,9 @@ export async function requireAuth() {
     return null;
   }
 
-  // Attach click handler to the sidebar logout button once the user is verified
+  // Attach click handler to the sidebar logout button once the user is verified 
   setupLogoutButton();
+  updateUserGreeting(session.user);
   return session.user;
 }
 
@@ -28,4 +29,18 @@ function setupLogoutButton() {
   logoutButton.addEventListener('click', () => {
     logout();
   });
+}
+
+// Replace the sidebar greeting with the logged-in user's name or email prefix
+function updateUserGreeting(user) {
+  const greetingEl = document.querySelector('.js-user-greeting');
+  if (!greetingEl) return;
+
+  const displayName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email?.split('@')[0] ||
+    'User';
+
+  greetingEl.textContent = `Welcome, ${displayName}!`;
 }
