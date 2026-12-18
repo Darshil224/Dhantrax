@@ -10,6 +10,7 @@ const togglePasswordBtn = document.getElementById('toggle-password');
 const submitBtn = document.getElementById('submit-btn');
 const messageEl = document.getElementById('auth-message');
 const demoSection = document.getElementById('demo-section');
+const demoBtn = document.getElementById('demo-btn');
 
 let mode = 'login'; // 'login' | 'signup'
 
@@ -111,3 +112,25 @@ form.addEventListener('submit', async (e) => {
     setLoading(false);
   }
 });
+
+// demo account login
+if (demoBtn) {
+  demoBtn.addEventListener('click', async () => {
+    demoBtn.disabled = true;
+    demoBtn.textContent = 'Opening demo...';
+    showMessage('');
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email: 'demo@gmail.com',
+      password: 'dhantrax'
+    });
+
+    if (error) {
+      showMessage(error.message, true);
+      demoBtn.disabled = false;
+      demoBtn.textContent = 'Try Demo Account';
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  });
+}
