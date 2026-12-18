@@ -53,7 +53,7 @@
             src="icons/circle-user-solid-full.svg"
             alt="my-profile"
           />
-          Welcome, John!
+          <span class="js-user-greeting">Welcome!</span>
         </div>
         <div class="nav-options">
           <a href="dashboard.html" class="nav-option">
@@ -97,13 +97,18 @@
             <a href="#" class="export-link" id="export-btn">Export Data</a>
           </div>
 
-          <button
+          <!-- <button
             type="button"
             class="clear-data-btn"
             id="clear-data-btn"
             title="Clear all data and start fresh"
           >
             <i class="fa-solid fa-rotate-left"></i> Clear Data
+          </button> -->
+        </div>
+        <div class="logout-container">
+          <button class="logout-button js-logout-button">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
           </button>
         </div>
       </div>

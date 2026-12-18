@@ -1,7 +1,8 @@
 import { formatCurrency } from "../utils/money.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { savings, addToSavings, removeFromSavings, calculateSavingsCardData, loadGoalForEditing, updateGoal, addMoneyToGoal, getGoalStatusClass} from "../data/savingsData.js";
+import { savings, addToSavings, removeFromSavings, calculateSavingsCardData, loadGoalForEditing, updateGoal, addMoneyToGoal, getGoalStatusClass, loadsavingsFromStorage } from "../data/savingsData.js";
 import { setupExportButton } from '../utils/export.js';
+import { requireAuth } from '../utils/authGuard.js'; // check login before loading page
 
 
 let editingIndex=null;
@@ -60,14 +61,14 @@ function renderSavingsHTML(){
     //adding eventlisteners to delete buttons every time we render:
     document.querySelectorAll('.js-delete-goal-button')
     .forEach((button)=>{
-      button.addEventListener('click', ()=>{
+      button.addEventListener('click', async ()=>{ // async so we wait for Supabase delete
         if(confirm('Are you sure you want to delete this saving goal?')===false){
           return;
         }
         const index=savings.findIndex((saving)=>{
           return saving.id===button.dataset.id;
         });
-        removeFromSavings(index);
+        await removeFromSavings(index);
         renderSavingsHTML();
       });
     });
@@ -104,7 +105,6 @@ function renderSavingsHTML(){
     });
     
 }
-renderSavingsHTML();
 setupExportButton();
 
 function resetSavingsForm() {
@@ -136,7 +136,7 @@ addGoalButton.addEventListener('click',()=>{
 })
 
 //when save goal is clicked
-document.querySelector('.js-save-goal-button').addEventListener('click', ()=>{
+document.querySelector('.js-save-goal-button').addEventListener('click', async ()=>{ // async for Supabase insert/update
   const description = document.querySelector('.js-savings-goal-description').value;
 
   const selectedDate =document.querySelector('.js-target-date-input').value;
@@ -194,9 +194,9 @@ document.querySelector('.js-save-goal-button').addEventListener('click', ()=>{
     }
 
     if(editingIndex===null){
-      addToSavings(savObj);
+      await addToSavings(savObj);
     }else{
-      updateGoal(editingIndex, savObj);
+      await updateGoal(editingIndex, savObj);
       editingIndex=null;
       document.querySelector('.js-save-goal-button').innerHTML='Save Goal'
     }
@@ -235,10 +235,10 @@ modal.addEventListener('click', (event) => {
 
 //if add-money button (of modal) is clicked:
 document.querySelector('.js-add-money-button')
-.addEventListener('click',()=>{
+.addEventListener('click', async ()=>{ // async so Supabase updates before re-render
   const addedAmountCents=Number(document.querySelector('.js-add-money-input').value) * 100;
 
-  addMoneyToGoal(selectedSaving, addedAmountCents);
+  await addMoneyToGoal(selectedSaving, addedAmountCents);
   renderSavingsHTML();
 
   modal.style.display = 'none';
@@ -270,3 +270,14 @@ overlay.addEventListener('click',(event)=>{
     }
 
 });
+
+// verify session and load savings goals from Supabase before first render
+async function initSavings() {
+    const user = await requireAuth();
+    if (!user) return; // redirecting to login.html
+
+    await loadsavingsFromStorage();
+    renderSavingsHTML();
+}
+
+initSavings();

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DhanTrax - Sign In</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles/general.css" />
+    <link rel="stylesheet" href="styles/login.css" />
+  </head>
+  <body>
+    <main class="auth-layout">
+      <!-- Left side: branding and quick feature overview -->
+      <section class="brand-panel">
+        <div class="brand-header">
+          <div class="brand-logo-box">
+            <img src="assets/logo.png" alt="DhanTrax logo" class="brand-logo" />
+          </div>
+
+          <div>
+            <h1>DhanTrax</h1>
+            <p class="brand-tagline">Track Your Wealth, Master Your Dhan.</p>
+          </div>
+        </div>
+
+        <p class="brand-summary">
+          Take control of your personal finances with real-time cash flow
+          tracking, structured monthly budgets, and visual analytics, all synced
+          securely to your private account.
+        </p>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-dot"></span>
+            <div>
+              <strong>Financial Dashboard</strong>
+              <p>
+                Track net balance, income, expenses, and savings rate with
+                interactive charts.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-dot"></span>
+            <div>
+              <strong>Budgets &amp; Savings Goals</strong>
+              <p>
+                Set category spending limits, log deposits, and monitor progress
+                in real time.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-dot"></span>
+            <div>
+              <strong>Private Cloud Sync</strong>
+              <p>
+                Protected by Supabase Auth and PostgreSQL Row-Level Security.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="brand-footer">
+          Designed &amp; built by
+          <a
+            href="https://www.linkedin.com/in/darshil-chitranshi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="brand-footer-link"
+          >
+            Darshil Chitranshi
+          </a>
+        </p>
+      </section>
+
+      <!-- Right side: login / signup form -->
+      <section class="form-panel">
+        <div class="auth-card">
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Sign in or create an account to continue</p>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-mode="login">
+              Log In
+            </button>
+            <button type="button" class="auth-tab" data-mode="signup">
+              Sign Up
+            </button>
+          </div>
+
+          <form id="auth-form">
+            <div class="auth-field hidden" id="name-field">
+              <label for="full-name">Full Name</label>
+              <input
+                type="text"
+                id="full-name"
+                placeholder="e.g. Darshil Chitranshi"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Min 6 characters"
+                  minlength="6"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  id="toggle-password"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn">Log In</button>
+          </form>
+
+          <div id="demo-section">
+            <div class="auth-divider">
+              <span>or</span>
+            </div>
+
+            <button type="button" id="demo-btn" class="demo-btn">
+              Try Demo Account
+            </button>
+          </div>
+
+          <p id="auth-message"></p>
+          <p class="auth-note">
+            Secured &amp; hashed by Supabase Auth.<br />
+            Your password stays private.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="scripts/auth.js"></script>
+  </body>
+</html>

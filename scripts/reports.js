@@ -1,11 +1,11 @@
-import { transactions } from "../data/transactionsData.js";
+import { transactions, getMonthlyIncomeExpense, loadFromStorage } from "../data/transactionsData.js";
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 import { formatCurrency } from "../utils/money.js";
 import { getIncomeExpenseForMonth, getTopExpenses, getCategoryBreakdown } from "../data/reportsData.js";
-import { getMonthlyIncomeExpense } from "../data/transactionsData.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { setupExportButton } from '../utils/export.js';
+import { requireAuth } from '../utils/authGuard.js'; // check login before loading page
 
 
 let selectedMonth = dayjs();
@@ -14,8 +14,6 @@ const selectedMonthElement = document.querySelector('.selected-month');
 function renderSelectedMonth() {
   selectedMonthElement.innerHTML = selectedMonth.format('MMMM YYYY');
 }
-
-renderSelectedMonth();
 
 const previousMonthButton = document.querySelector('.previous-month-button');
 const nextMonthButton = document.querySelector('.next-month-button');
@@ -114,7 +112,6 @@ function renderReport() {
 });
 }
 
-renderReport();
 setupExportButton();
 
 //code for second chart (spending trends chart):-
@@ -263,8 +260,6 @@ function renderSpendingTrendsChart() {
   });
 }
 
-renderSpendingTrendsChart();
-
 
 //code for top expenses table, (top 5):
 
@@ -299,7 +294,6 @@ function renderTopExpenses() {
   container.innerHTML = html;
 }
 
-renderTopExpenses();
 // getTopExpenses(selectedMonth);
 
 
@@ -331,4 +325,18 @@ function renderCategoryBreakdown() {
   container.innerHTML = html;
 }
 
-renderCategoryBreakdown();
+// verify session and fetch transactions from Supabase before rendering reports
+async function initReports() {
+  const user = await requireAuth();
+  if (!user) return; // redirecting to login.html
+
+  await loadFromStorage();
+
+  renderSelectedMonth();
+  renderReport();
+  renderSpendingTrendsChart();
+  renderTopExpenses();
+  renderCategoryBreakdown();
+}
+
+initReports();

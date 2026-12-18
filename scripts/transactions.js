@@ -1,4 +1,4 @@
-import { transactions, addToTransactions, removeFromTransactions, loadTransactionForEditing, updateTransaction} from "../data/transactionsData.js";
+import { transactions, addToTransactions, removeFromTransactions, loadTransactionForEditing, updateTransaction, loadFromStorage } from "../data/transactionsData.js";
 
 
 import { formatCurrency } from "../utils/money.js";
@@ -6,6 +6,7 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { categoryIcons } from "../data/categoryIcons.js";
 import { categoryColors } from "../data/categoryColors.js";
 import { setupExportButton } from '../utils/export.js';
+import { requireAuth } from '../utils/authGuard.js'; // check login before loading page
 
 
 let editingIndex = null;
@@ -66,7 +67,7 @@ function renderTableHTML(transactionsToRender){
     //adding eventlisteners to delete buttons every time we render 
     document.querySelectorAll('.js-delete-button')
         .forEach((button)=>{
-            button.addEventListener('click', ()=>{
+            button.addEventListener('click', async ()=>{ // async so we can wait for Supabase delete
                 if (confirm('Are you sure you want to delete this transaction permanently?') === false) {
                     return;
                 }
@@ -86,7 +87,7 @@ function renderTableHTML(transactionsToRender){
 
                 }
                 */
-                removeFromTransactions(index);
+                await removeFromTransactions(index);
                 renderTableHTML(transactions);
             });
         });
@@ -108,8 +109,6 @@ function renderTableHTML(transactionsToRender){
         });
             
 }
-
-renderTableHTML(transactions);
 
 setupExportButton();
 
@@ -149,7 +148,7 @@ addTransactionButton.addEventListener('click', () => {
 });
 
 //when save transaction is clicked
-document.querySelector('.js-save-transaction-button').addEventListener('click',()=>{
+document.querySelector('.js-save-transaction-button').addEventListener('click', async ()=>{ // async for Supabase insert/update
 
     const selectedDate =document.querySelector('.js-date-input').value;
     const date = selectedDate || dayjs().format('YYYY-MM-DD');
@@ -189,9 +188,9 @@ document.querySelector('.js-save-transaction-button').addEventListener('click',(
     };
 
     if(editingIndex===null){
-        addToTransactions(transObj);
+        await addToTransactions(transObj);
     }else{
-        updateTransaction(editingIndex, transObj);
+        await updateTransaction(editingIndex, transObj);
 
         editingIndex=null;
 
@@ -264,3 +263,14 @@ categoryFilter.addEventListener('change', () => {
 monthFilter.addEventListener('change', () => {
     updateTableByFilters();
 });
+
+// verify session and fetch transactions from Supabase before first render
+async function initTransactions() {
+    const user = await requireAuth();
+    if (!user) return; // redirecting to login.html
+
+    await loadFromStorage();
+    renderTableHTML(transactions);
+}
+
+initTransactions();
