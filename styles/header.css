@@ -169,7 +169,7 @@
   .header {
     height: auto;
     min-height: 60px;
-    padding: 8px 105px 8px 14px;
+    padding: 8px 92px 8px 14px; /* extra right space for mobile logout button */
   }
 
   .logo {
@@ -179,7 +179,7 @@
   }
 
   .logo-container {
-    font-size: 13px;
+    font-size: 12px;
     flex-wrap: wrap;
   }
 
