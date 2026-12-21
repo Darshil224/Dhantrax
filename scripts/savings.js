@@ -9,6 +9,21 @@ let editingIndex=null;
 let selectedSaving = null;
 
 function renderSavingsHTML(){
+
+//checking if no saving-goals, then adding empty message:-
+  const savingsGrid = document.querySelector('.savings-goals-card-grid');
+
+    if (savings.length === 0) {
+        savingsGrid.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-bullseye"></i>
+                <h3>No savings goals yet</h3>
+                <p>Click <b>+ Add Goal</b> above to start tracking your next target.</p>
+            </div>
+        `;
+        return;
+    }
+    
     let savingsHTML='';
     savings.forEach((saving)=>{
         const savingsCardData= calculateSavingsCardData(saving);

@@ -52,6 +52,31 @@ function renderReport() {
     incomeExpenseChartInstance.destroy();
   }
 
+  //if no data for that month, then empty state message:-
+  const chartContainer = incomeExpenseChart.parentElement;
+  const existingEmptyState = chartContainer.querySelector('.empty-state');
+  if (existingEmptyState) existingEmptyState.remove();
+
+  if (reportData.incomeCents === 0 && reportData.expenseCents === 0) {
+    incomeExpenseChart.style.display = 'none';
+    chartContainer.style.display = 'flex';
+    chartContainer.style.alignItems = 'center';
+    chartContainer.style.justifyContent = 'center';
+    chartContainer.insertAdjacentHTML(
+      'beforeend',
+      `
+        <div class="empty-state" style="margin-top: 40px;">
+          <i class="fa-solid fa-chart-pie"></i>
+          <h3>No data for ${selectedMonth.format('MMMM YYYY')}</h3>
+          <p>Add an income or expense transaction for this month to see the breakdown.</p>
+        </div>
+      `
+    );
+    return;
+  }
+
+  incomeExpenseChart.style.display = 'block';
+
   incomeExpenseChartInstance = new Chart(incomeExpenseChart, {
   type: 'pie',
 

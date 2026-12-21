@@ -13,6 +13,37 @@ let editingIndex = null;
 
 //function to generate html for table and load the table on the page
 function renderTableHTML(transactionsToRender){
+
+    //checking if no transactions: then adding empty state message:-
+    const tableBody = document.querySelector('.js-transaction-table-body');
+
+    if (transactionsToRender.length === 0) {
+        const message = transactions.length === 0
+            ? `
+                <i class="fa-solid fa-receipt" style="font-size: 32px; color: #8b4e4e; margin-bottom: 10px; display: block;"></i>
+                <strong style="font-size: 16px;">No transactions yet</strong>
+                <p style="margin-top: 6px; color: #8b4e4e; font-size: 14px;">
+                    Click <b>+ Add Transaction</b> above to record your first income or expense.
+                </p>
+              `
+            : `
+                <i class="fa-solid fa-filter-circle-xmark" style="font-size: 32px; color: #8b4e4e; margin-bottom: 10px; display: block;"></i>
+                <strong style="font-size: 16px;">No matching transactions</strong>
+                <p style="margin-top: 6px; color: #8b4e4e; font-size: 14px;">
+                    Try changing or clearing your filters above.
+                </p>
+              `;
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="padding: 40px 20px; text-align: center; color: #681d1d;">
+                    ${message}
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
     let tableHTML='';
     const sortedTransactions = [...transactionsToRender]; //creating a exact copy of transactions. btw: const sortedTransactions =transactions; is wrong, bcz it dont make a copy, it just points to that same array.
     sortedTransactions.sort((a, b) => { //sorting bassed on dates, descending order of dates... and if dates are same, then for tiebreaker, sorting as descending order of created at value.

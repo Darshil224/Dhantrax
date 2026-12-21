@@ -10,6 +10,22 @@ import { requireAuth } from '../utils/authGuard.js'; // check login before loadi
 let editingIndex = null;
 
 function renderBudgetsHTML(){
+
+  //checking if no budgets,then empty message:-
+  const budgetsGrid = document.querySelector('.budgets-card-grid');
+
+    if (budgets.length === 0) {
+        budgetsGrid.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>No budgets yet</h3>
+                <p>Click <b>+ Add Budget</b> above to set a monthly spending limit for a category.</p>
+            </div>
+        `;
+        return;
+    }
+
+    
     let budgetsHTML='';
     budgets.forEach((budget)=>{
         const icon = categoryIcons[budget.category];

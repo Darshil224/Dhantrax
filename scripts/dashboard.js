@@ -59,6 +59,22 @@ export function renderDashboardCardHTML(){
 setupExportButton();
 
 export function renderRecentTransactionsHTML(){
+
+  //if no data, them empty state message:-
+  const recentContainer = document.querySelector('.recent-transactions-list');
+
+  if (transactions.length === 0) {
+    recentContainer.innerHTML = `
+      <div class="empty-state" style="margin: 10px 0;">
+        <i class="fa-solid fa-receipt"></i>
+        <h3>No recent transactions</h3>
+        <p>Add your first transaction to see your recent activity here.</p>
+      </div>
+    `;
+    return;
+  }
+
+
   let recentTransactionsHTML='';
   const sortedTransactions = [...transactions];
   sortedTransactions.sort((a, b) => { //sorting based on dates, descending order of dates... and if dates are same, then for tiebreaker, sorting as descending order of created at value.
@@ -132,6 +148,32 @@ function renderSpendingChart() {
     // console.log(amounts);
 
     const spendingChart = document.querySelector('#spending-chart');
+
+    //if no data, them empty state message:-
+    const chartContainer = spendingChart.parentElement;
+    const existingEmptyState = chartContainer.querySelector('.empty-state');
+    if (existingEmptyState) existingEmptyState.remove();
+
+    if (categories.length === 0) {
+      spendingChart.style.display = 'none';
+      chartContainer.style.display = 'flex';
+      chartContainer.style.alignItems = 'center';
+      chartContainer.style.justifyContent = 'center';
+      chartContainer.insertAdjacentHTML(
+        'beforeend',
+        `
+          <div class="empty-state" style="margin: 0; width: 100%;">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>No spending data yet</h3>
+            <p>Add an expense transaction to see your category breakdown.</p>
+          </div>
+        `
+      );
+      return;
+    }
+
+    chartContainer.style.display = 'block';
+    spendingChart.style.display = 'block';
 
     const chartColors = categories.map(category => categoryColors[category]);
 
@@ -222,6 +264,32 @@ function renderIncomeExpenseChart(){
   //now creating chart using the data:-
 
   const monthlyChart = document.querySelector('#monthly-chart');
+
+ //if no data, them empty state message:-
+  const chartContainer = monthlyChart.parentElement;
+  const existingEmptyState = chartContainer.querySelector('.empty-state');
+  if (existingEmptyState) existingEmptyState.remove();
+
+  if (recentMonths.length === 0) {
+    monthlyChart.style.display = 'none';
+    chartContainer.style.display = 'flex';
+    chartContainer.style.alignItems = 'center';
+    chartContainer.style.justifyContent = 'center';
+    chartContainer.insertAdjacentHTML(
+      'beforeend',
+      `
+        <div class="empty-state" style="margin: 0; width: 100%;">
+          <i class="fa-solid fa-chart-column"></i>
+          <h3>No monthly data yet</h3>
+          <p>Add income or expense transactions to see your monthly overview.</p>
+        </div>
+      `
+    );
+    return;
+  }
+
+  chartContainer.style.display = 'block';
+  monthlyChart.style.display = 'block';
 
   new Chart(monthlyChart, {
   type: 'bar',
