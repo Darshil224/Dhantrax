@@ -163,3 +163,33 @@
   display: none;
 }
 /* ---------------------------- */
+
+/* Mobile & tablet responsiveness for header */
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    min-height: 60px;
+    padding: 8px 92px 8px 14px; /* extra right space for mobile logout button */
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+  }
+
+  .logo-container {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+
+  .logo-text {
+    font-size: 18px;
+  }
+
+  .tagline {
+    padding-left: 48px;
+    margin-top: 0;
+    font-size: 11px;
+  }
+}

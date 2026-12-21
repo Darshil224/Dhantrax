@@ -214,3 +214,53 @@
   padding: 12px 0;
   text-align: center;
 }
+
+/* Mobile & tablet responsiveness for reports page */
+@media (max-width: 900px) {
+  /* Stack Top Expenses and Category Breakdown cards vertically */
+  .report-summary-container {
+    grid-template-columns: 1fr;
+  }
+
+  .report-chart-container {
+    height: auto;
+    padding: 12px 14px 18px 14px;
+  }
+
+  .report-chart {
+    height: 360px;
+  }
+}
+
+/* Smaller phones: tighten header, month selector, and list items */
+@media (max-width: 600px) {
+  .reports-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .month-selector {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .month-selector span {
+    font-size: 16px;
+  }
+
+  .report-chart {
+    height: 280px;
+  }
+
+  .report-summary-card {
+    padding: 14px;
+  }
+
+  .report-list-item {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}

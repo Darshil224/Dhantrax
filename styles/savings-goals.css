@@ -705,3 +705,62 @@
 .guide-item.goal-overdue strong {
   background: #dc2626;
 }
+
+/* Mobile & tablet responsiveness for savings goals page */
+@media (max-width: 1100px) {
+  /* Drop from 3 columns to 2 on smaller laptops/tablets */
+  .savings-goals-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Smaller phones: stack cards, header, and form cleanly */
+@media (max-width: 600px) {
+  .savings-goals-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .savings-form {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .savings-form-inner-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .savings-form-inner-container input,
+  .savings-form-inner-container select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .savings-goals-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .goal-header,
+  .goal-footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 24px;
+  }
+
+  .goal-guide-modal {
+    padding: 18px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+}

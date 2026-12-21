@@ -214,3 +214,59 @@
   color: #b91c1c; /* Crisp crimson red */
   font-weight: 500;
 }
+
+/* Mobile & tablet responsiveness for dashboard */
+@media (max-width: 900px) {
+  .dashboard-container {
+    flex-direction: column;
+    padding: 26px 12px 92px 12px;
+    margin-top: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  /* Let summary cards wrap into 2 columns on tablet */
+  .card-container {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+
+  /* Stack the two chart cards vertically */
+  .chart-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .chart-body {
+    height: 280px;
+  }
+}
+
+/* Smaller phones: stack summary cards into 1 column */
+@media (max-width: 520px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
+  .recent-transaction-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .transaction-right-section {
+    align-self: flex-end;
+  }
+
+  .transaction-description,
+  .transaction-amount {
+    font-size: 16px;
+  }
+}

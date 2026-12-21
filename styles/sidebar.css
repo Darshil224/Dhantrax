@@ -248,3 +248,119 @@
 .logout-button:active {
   transform: scale(0.98);
 }
+
+/* Mobile & tablet: fixed bottom tab bar (app-like navigation) */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) 8px;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 16px rgba(104, 29, 29, 0.16);
+    border-top: 1px solid rgba(104, 29, 29, 0.12);
+    z-index: 1000;
+  }
+
+  /* Only hide the profile avatar on mobile */
+  .profile-container {
+    display: none;
+  }
+
+  /* Float Logout button in the top-right corner of the header on mobile */
+  .logout-container {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+    z-index: 1100; /* sits above the header */
+  }
+
+  .logout-button {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: rgba(254, 242, 222, 0.16);
+    color: #fef2de;
+    border: 1px solid rgba(254, 242, 222, 0.35);
+    border-radius: 8px;
+  }
+
+  .logout-button:hover {
+    background-color: rgba(254, 242, 222, 0.28);
+    color: #fef2de;
+  }
+
+  /* Float Export as a compact icon button above the bottom tab bar */
+  .sidebar-utility-buttons {
+    position: fixed;
+    right: 14px;
+    bottom: 78px; /* clears the bottom tab bar */
+    margin: 0;
+    z-index: 1050;
+  }
+
+  .export-link-container {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    background-color: #681d1d;
+    border: 1px solid rgba(254, 242, 222, 0.25);
+    box-shadow: 0 4px 12px rgba(104, 29, 29, 0.3);
+  }
+
+  /* Hide text on mobile so it reads as a clean icon FAB */
+  .export-link {
+    display: none;
+  }
+
+  .export-icon {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(95%);
+  }
+
+  /* Keep the bottom bar strictly for the 5 nav tabs */
+  .nav-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 10.5px;
+  }
+
+  .nav-option,
+  .nav-option-active {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 6px 2px;
+    gap: 3px;
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-option img,
+  .nav-option-active img {
+    width: 22px;
+    height: 22px;
+    margin-right: 0;
+  }
+}

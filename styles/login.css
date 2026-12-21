@@ -439,3 +439,28 @@ body::before {
 .hidden {
   display: none !important;
 }
+
+/* Extra breathing room tweaks for small phones */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px 24px;
+  }
+
+  .brand-panel,
+  .form-panel {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .brand-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .brand-logo-box {
+    width: 48px;
+    height: 48px;
+  }
+
+  .auth-card h2 {
+    font-size: 1.35rem;
+  }
+}
